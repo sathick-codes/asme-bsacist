@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+
+# Logs & local environment
+*.log
+.env
+.env.*
+.DS_Store
+
+# Private student spreadsheets (never commit raw student data publicly)
+*.xlsx
+*.xls
+*.csv
+docs/student responds-INDUSTRIX.xlsx

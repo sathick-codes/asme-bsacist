@@ -1,0 +1,74 @@
+{
+  "organization": {
+    "name": "ASME BSACIST Student Section",
+    "institution": "B.S. Abdur Rahman Crescent Institute of Science and Technology",
+    "location": "Chennai, Tamil Nadu, India",
+    "department": "Department of Mechanical Engineering",
+    "official_email": "asmebsacist@gmail.com",
+    "linkedin": "https://www.linkedin.com/groups/40618302/",
+    "instagram": "https://www.instagram.com/asme_bsacist/"
+  },
+  "advisor": {
+    "name": "Dr. M. Thirumurugan",
+    "role": "Faculty Coordinator"
+  },
+  "leadership": [
+    {
+      "role": "Chair / President",
+      "name": "Sathick A. S.",
+      "email": ""
+    },
+    {
+      "role": "Vice-Chair / Vice-President",
+      "name": "",
+      "email": ""
+    },
+    {
+      "role": "Secretary",
+      "name": "",
+      "email": ""
+    },
+    {
+      "role": "Treasurer",
+      "name": "",
+      "email": ""
+    },
+    {
+      "role": "Public Relations Officer",
+      "name": "Mohamed Abdulla J",
+      "email": "abduniversss4@gmail.com"
+    },
+    {
+      "role": "Event Coordinator",
+      "name": "Raiyan Abdul Hakeem",
+      "email": "raiyanabdulhakeem@gmail.com"
+    },
+    {
+      "role": "Student Coordinator",
+      "name": "Mohamed Riyadh S",
+      "email": "mohamedriyadh2006@gmail.com"
+    }
+  ],
+  "featured_event": {
+    "name": "INDUSTRIX 2026",
+    "description": "Industry-collaborated national-level hackathon organized by ASME BSACIST Student Section in association with the Department of Mechanical Engineering.",
+    "date": "2026-11-12",
+    "venue": "Seminar Hall, MS Block, 3rd Floor, B.S. Abdur Rahman Crescent Institute of Science and Technology, Chennai",
+    "status_as_of_2026_12_07": "Completed event; present it in the past tense and place it under past events/archive.",
+    "tracks": [
+      "Industry-based Hackathon",
+      "Industrial Safety-based Hackathon"
+    ],
+    "partners_mentioned_in_prior_material": [
+      "HL Mando",
+      "Thejo Engineering Limited",
+      "Polyhose",
+      "Oxlera"
+    ]
+  },
+  "assets_status": {
+    "team_photographs": "Not included in the uploaded ASME-INDUSTRIX archive; add selected official team photo(s) under public/assets/team after receiving the Drive photos.",
+    "event_photographs": "Notincludedasaphotocollectionintheuploadedarchive;addapprovedeventphotosunderpublic/assets/events/industrixafterreceivingtheDrivephotos.",
+    "student_roster": "A Google Sheets link was provided but could not be accessed from this workspace. Do not invent member names or counts. Do not publish personal student emails/phone numbers. Use an aggregate membership count publicly; keep the detailed roster private/admin-only."
+  }
+}
