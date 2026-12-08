@@ -63,21 +63,33 @@ async function run() {
     console.log(`Optimized ${item.name} (${meta.width}x${meta.height})`);
   }
 
-  // Generate crisp square favicons from the official ASME BSACIST 1x1 logo
+  // ASME BSACIST square logo: trim white margins -> nav logo + favicons
   const squareLogo = path.join(root, 'public/assets/branding/ASME-BSACIST 1x1.jpg');
   if (fs.existsSync(squareLogo)) {
+    const trimmed = await sharp(squareLogo).trim({ background: '#ffffff', threshold: 30 }).toBuffer();
+    const tmeta = await sharp(trimmed).metadata();
+    const navBase = sharp(trimmed).resize({ height: 160, withoutEnlargement: true });
+    await navBase.clone().webp({ quality: 90 }).toFile(path.join(outDir, 'asme-nav-logo.webp'));
+    await navBase.clone().avif({ quality: 70 }).toFile(path.join(outDir, 'asme-nav-logo.avif'));
+    const nm = await navBase.clone().toBuffer().then((b) => sharp(b).metadata());
+    console.log(`Nav logo ${nm.width}x${nm.height} (trimmed from ${tmeta.width}x${tmeta.height})`);
+
     const sizes = [
       { size: 32, dest: 'public/favicon-32x32.png' },
       { size: 192, dest: 'public/favicon-192x192.png' },
       { size: 180, dest: 'public/apple-touch-icon.png' },
     ];
     for (const { size, dest } of sizes) {
-      await sharp(squareLogo)
-        .resize(size, size, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
+      const inner = Math.round(size * 0.86);
+      const logo = await sharp(trimmed)
+        .resize(inner, inner, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
+        .toBuffer();
+      await sharp({ create: { width: size, height: size, channels: 4, background: '#ffffff' } })
+        .composite([{ input: logo, gravity: 'centre' }])
         .png()
         .toFile(path.join(root, dest));
     }
-    console.log('Generated favicons from ASME-BSACIST 1x1.jpg');
+    console.log('Generated favicons from the trimmed ASME BSACIST logo');
   }
 }
 

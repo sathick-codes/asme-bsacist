@@ -29,21 +29,26 @@ npm.cmd run optimize:assets
 
 ## Pages & Routes
 
-| Route | Page | Purpose |
-| --- | --- | --- |
-| `/` | Home | Hero, institutional identity strip, INDUSTRIX 2026 highlight, activity areas, latest updates, and directory |
-| `/about` | About | Section overview, mission, vision, core values, and Department of Mechanical Engineering context |
-| `/team` | Leadership | Faculty Coordinator and confirmed student officers read directly from `content/site-content.json` |
-| `/events` | Events | Date-driven separation of upcoming events vs. past event archives |
-| `/events/industrix-2026` | INDUSTRIX 2026 | Past-tense archive covering tracks, 20 problem statements, schedule, 100-mark rubric, and partner references |
-| `/projects` | Projects & Innovation | Editable project showcase templates awaiting verified student project entries |
-| `/achievements` | Achievements | Verified section milestones and pending outcome/publication slots |
-| `/gallery` | Gallery | Category-filtered responsive media gallery (`events`, `workshops`, `team`, `projects`, `campus`) |
-| `/join` | Join ASME | Open participation guide and official contact channels |
-| `/contact` | Contact | Official email, verified social links, institution details, and client-side `mailto:` composer |
-| `*` | 404 | Fallback route for unknown paths |
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/about` | About, team photo, leadership (`#team`) and member interests |
+| `/events` | INDUSTRIX 2026 report and the 8 planned competitions |
+| `/achievements` | Verified milestones by student members |
+| `/newsletter` | Newsletter, Issue 01 (Dec 2026) |
+| `/updates` | Guest lecture and team meeting (coming soon), event news |
+| `/gallery` | INDUSTRIX 2026 photos from Google Drive |
+| `/contact` | Contact details and mailto composer |
 
----
+## Branding
+
+- ASME logo: top-left of the navigation and the favicon (`npm run optimize:assets` regenerates both from `public/assets/branding/ASME-BSACIST 1x1.jpg`).
+- Crescent logo: bottom-left of the footer.
+- INDUSTRIX wordmark/emblem: used only for event content (Home, Events).
+
+## Gallery and team photo
+
+Edit `src/data/gallery.ts`: change a photo's `section` to sort it, set `teamPhoto.driveId` for the About page group photo, and add `local: '/assets/gallery/<file>.jpg'` once originals are downloaded into `public/assets/gallery/`.
 
 ## Updating Content
 

@@ -14,27 +14,27 @@
   },
   "leadership": [
     {
-      "role": "Chair / President",
+      "role": "Chair",
       "name": "Sathick A. S.",
       "email": ""
     },
     {
-      "role": "Vice-Chair / Vice-President",
-      "name": "",
+      "role": "Vice-Chair",
+      "name": "Kowshika T",
       "email": ""
     },
     {
       "role": "Secretary",
-      "name": "",
+      "name": "Ahamed Ibrahim Mohamed Haniffa",
       "email": ""
     },
     {
       "role": "Treasurer",
-      "name": "",
+      "name": "Fawwaz S",
       "email": ""
     },
     {
-      "role": "Public Relations Officer",
+      "role": "Public Relations",
       "name": "Mohamed Abdulla J",
       "email": "abduniversss4@gmail.com"
     },
@@ -64,11 +64,12 @@
       "Thejo Engineering Limited",
       "Polyhose",
       "Oxlera"
-    ]
+    ],
+    "participants": "100+"
   },
   "assets_status": {
-    "team_photographs": "Not included in the uploaded ASME-INDUSTRIX archive; add selected official team photo(s) under public/assets/team after receiving the Drive photos.",
-    "event_photographs": "Notincludedasaphotocollectionintheuploadedarchive;addapprovedeventphotosunderpublic/assets/events/industrixafterreceivingtheDrivephotos.",
-    "student_roster": "A Google Sheets link was provided but could not be accessed from this workspace. Do not invent member names or counts. Do not publish personal student emails/phone numbers. Use an aggregate membership count publicly; keep the detailed roster private/admin-only."
+    "team_photographs": "Team group photo is chosen from the shared Drive; set teamPhoto.driveId in src/data/gallery.ts.",
+    "event_photographs": "INDUSTRIX 2026 photos are listed in src/data/gallery.ts.",
+    "student_roster": "Detailed roster stays private. Only leadership names and roles are published."
   }
 }

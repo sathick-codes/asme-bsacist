@@ -1,38 +1,45 @@
 export interface UpdateEntry {
   id: string;
-  date: string;
+  status: 'Published' | 'Coming soon';
   displayDate: string;
-  category: 'Event Archive' | 'Media Intake' | 'Section Notice';
   title: string;
   summary: string;
-  href: string;
-  ctaLabel: string;
+  href?: string;
+  ctaLabel?: string;
 }
 
-/**
- * Verified updates only. Leave array empty to hide the updates band automatically.
- */
-export const latestUpdates: UpdateEntry[] = [
+export const updates: UpdateEntry[] = [
   {
-    id: 'industrix-2026-archive',
-    date: '2026-11-12',
-    displayDate: 'Held 12 Nov 2026',
-    category: 'Event Archive',
-    title: 'INDUSTRIX 2026 Event Archive Published',
-    summary:
-      'Documentation from the Industry-Collaborated National-Level Hackathon—covering the 20 problem statements across IBH and ISBH tracks, schedule, and rubric—is now archived.',
-    href: '/events/industrix-2026',
-    ctaLabel: 'Open archive',
+    id: 'guest-lecture',
+    status: 'Coming soon',
+    displayDate: 'Details will be updated soon',
+    title: 'Guest Lecture',
+    summary: 'Speaker, topic, date and venue will be announced here as soon as they are confirmed by the section.',
   },
   {
-    id: 'media-roster-intake',
-    date: '2026-12-07',
-    displayDate: 'Status • 7 Dec 2026',
-    category: 'Media Intake',
-    title: 'Event & Team Photograph Archive Pending Upload',
+    id: 'team-meeting',
+    status: 'Coming soon',
+    displayDate: 'Details will be updated soon',
+    title: 'Team Meeting',
+    summary: 'Agenda and minutes of the section team meeting will be posted here once the meeting details are final.',
+  },
+  {
+    id: 'industrix-recap',
+    status: 'Published',
+    displayDate: '12 November 2026',
+    title: 'INDUSTRIX 2026 completed with 100+ participants',
     summary:
-      'Approved team portraits, INDUSTRIX 2026 photographs, and student project records will be published once the official Drive collections and permissions are verified.',
-    href: '/gallery',
-    ctaLabel: 'View gallery status',
+      'The industry-collaborated national-level hackathon ran at the MS Block Seminar Hall with Industry-based and Industrial Safety-based tracks.',
+    href: '/events',
+    ctaLabel: 'Read the event report',
+  },
+  {
+    id: 'newsletter-01',
+    status: 'Published',
+    displayDate: 'December 2026',
+    title: 'Newsletter, Issue 01 is out',
+    summary: 'A recap of INDUSTRIX 2026, the 2026 leadership line-up, and the eight competitions planned next.',
+    href: '/newsletter',
+    ctaLabel: 'Read the newsletter',
   },
 ];

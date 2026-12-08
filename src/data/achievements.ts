@@ -1,38 +1,43 @@
 export interface AchievementRecord {
   id: string;
   year: string;
-  category: 'Verified Section Milestone' | 'Awaiting Confirmation';
   title: string;
   description: string;
-  verified: boolean;
+  stat?: { value: string; label: string };
 }
 
+/** Only verified section achievements. Student award entries get added here once results are confirmed. */
 export const achievementsList: AchievementRecord[] = [
   {
-    id: 'milestone-industrix-2026',
+    id: 'industrix-2026',
     year: 'Nov 2026',
-    category: 'Verified Section Milestone',
-    title: 'Organized INDUSTRIX 2026 National-Level Hackathon',
+    title: 'Organised INDUSTRIX 2026, a national-level hackathon',
     description:
-      'Conducted the industry-collaborated hackathon on 12 November 2026 at the MS Block Seminar Hall in association with the Department of Mechanical Engineering, featuring 20 structured problem statements across Industry-based and Industrial Safety-based tracks.',
-    verified: true,
+      'Student members planned and ran the industry-collaborated hackathon on 12 November 2026 in association with the Department of Mechanical Engineering. 100+ participants registered and completed it across two tracks, working on 20 problem statements from industry.',
+    stat: { value: '100+', label: 'participants' },
   },
   {
-    id: 'placeholder-competitions',
-    year: 'Pending',
-    category: 'Awaiting Confirmation',
-    title: 'Competition Outcomes & Student Awards',
+    id: 'industry-problem-statements',
+    year: 'Nov 2026',
+    title: 'Brought real industry problems to campus',
     description:
-      'Verified winner announcements from INDUSTRIX 2026 and external ASME/inter-collegiate student engineering competitions will be published here once official result records are approved.',
-    verified: false,
+      'Participants worked on real problem statements drawn from industry compendiums, with companies including HL Mando, Thejo Engineering, Polyhose, Oxlera, JSW and Trentar, across manufacturing, sustainability and safety.',
+    stat: { value: '20', label: 'problem statements' },
   },
   {
-    id: 'placeholder-publications',
-    year: 'Pending',
-    category: 'Awaiting Confirmation',
-    title: 'Technical Publications & Recognitions',
+    id: 'team-2026',
+    year: '2026',
+    title: 'Formed the 2026 ASME BSACIST team',
     description:
-      'Reserved for verified student research publications, patents, and official ASME section recognitions as documentation is confirmed.',
-    verified: false,
+      'A faculty advisor, four ASME officers and three additional student leaders now run the section, supported by an executive body of student members across all years of the department.',
+    stat: { value: '8', label: 'leaders' },
+  },
+  {
+    id: 'planned-roadmap',
+    year: '2026–27',
+    title: 'Lined up eight technical competitions',
+    description:
+      'Student members mapped each planned event to an ASME technical division: Bottle Rocketry, Glidovia, BridgeIt, Micro-Mouse, ASME Quiz, Thermal Wars, ASME DesignX and Line Follower.',
+    stat: { value: '8', label: 'events planned' },
   },
 ];

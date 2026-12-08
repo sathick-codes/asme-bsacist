@@ -35,7 +35,7 @@ export const ContactPage: React.FC = () => {
       />
 
       <PageBanner
-        code="SECTION 08 // CONTACT"
+        code="CONTACT"
         title="Contact the Student Section"
         description="Reach the ASME BSACIST Student Section through our official email and verified social platforms."
         breadcrumbs={[{ label: 'Contact' }]}
@@ -166,8 +166,8 @@ export const ContactPage: React.FC = () => {
                       <option value="Industry / Academic Collaboration">
                         Industry / Academic Collaboration
                       </option>
-                      <option value="Project or Gallery Submission">
-                        Project or Gallery Submission
+                      <option value="Photo or Gallery Submission">
+                        Photo or Gallery Submission
                       </option>
                     </select>
                   </div>

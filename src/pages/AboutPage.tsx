@@ -1,170 +1,152 @@
 import React from 'react';
-import { Target, Eye, Compass, Building2 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { SectionHeader } from '../components/SectionHeader';
-import { ButtonLink } from '../components/ButtonLink';
 import { OptimizedPicture } from '../components/OptimizedPicture';
+import { leaders, interestMix } from '../data/leadership';
+import { teamPhoto } from '../data/gallery';
 import { siteContent } from '../data/siteContent';
-import { activityAreas } from '../data/activities';
 
-const coreValues = [
-  {
-    title: 'Technical Rigour',
-    desc: 'Rooting student work in sound engineering analysis, safety principles, and reproducible documentation.',
-  },
-  {
-    title: 'Industry Relevance',
-    desc: 'Bridging classroom theory with practical industrial manufacturing, sustainability, and workplace safety problems.',
-  },
-  {
-    title: 'Open Collaboration',
-    desc: 'Welcoming students across disciplines to learn, build, and exchange ideas respectfully.',
-  },
-  {
-    title: 'Integrity & Transparency',
-    desc: 'Communicating verified outcomes accurately and protecting student privacy across all section records.',
-  },
+const values = [
+  { title: 'Learn by building', text: 'Competitions, prototypes and design challenges come before slides and theory alone.' },
+  { title: 'Work with industry', text: 'Problem statements come from real plants and companies, so students meet real constraints.' },
+  { title: 'Open to every student', text: 'The section welcomes mechanical students from every year and every technical interest.' },
 ];
 
 export const AboutPage: React.FC = () => {
-  const { organization, advisor } = siteContent;
+  const { organization } = siteContent;
+  const advisor = leaders.find((l) => l.group === 'advisor');
+  const officers = leaders.filter((l) => l.group === 'officer');
+  const extra = leaders.filter((l) => l.group === 'leadership');
+  const maxCount = Math.max(...interestMix.map((i) => i.count));
 
   return (
     <>
       <PageMeta
         title="About"
-        description="Learn about the ASME BSACIST Student Section, its mission, vision, values, and institutional context within the Department of Mechanical Engineering."
+        description="About the ASME BSACIST Student Section: our mission, our 2026 leadership team and the technical interests of our members."
       />
-
       <PageBanner
-        code="SECTION 01 // ABOUT"
-        title="About the ASME BSACIST Student Section"
-        description={`Student engineering community hosted within the ${organization.department} at ${organization.institution}, Chennai.`}
+        code="ABOUT"
+        title="A student section of ASME, built by mechanical engineers at Crescent"
+        description={`${organization.name} is based in the ${organization.department} at ${organization.institution}, Chennai.`}
         breadcrumbs={[{ label: 'About' }]}
       />
 
-      {/* Context & Institutional Overview */}
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#C8102E] font-semibold">
-                Overview &amp; Scope
-              </span>
-              <h2 className="text-2xl font-bold text-[#0B192C] sm:text-3xl">
-                Connecting Crescent Engineering Students with Mechanical Practice
-              </h2>
-              <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
-                The <strong>{organization.name}</strong> operates as a student-led technical
-                organization associated with the <strong>{organization.department}</strong> at{' '}
-                <strong>{organization.institution}</strong> in {organization.location}.
-              </p>
-              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                Guided by Faculty Coordinator <strong>{advisor.name}</strong> and led by student
-                officers, the section creates structured opportunities for students to engage with
-                real industrial problem statements, engineering design challenges, and peer-led
-                technical learning.
-              </p>
-              <div className="rounded-sm border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
-                <strong className="text-[#0B192C]">Scope Note:</strong> This site documents the
-                local student section’s verified activities, leadership, and event archives at
-                BSACIST and does not represent official global ASME policy or unverified endorsements.
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-sm border border-slate-200 bg-slate-50">
-                <OptimizedPicture
-                  avifSrc="/assets/optimized/mech-building.avif"
-                  webpSrc="/assets/optimized/mech-building.webp"
-                  fallbackSrc="/assets/campus/DEPARTMENT OF MECHANICAL ENGINEERING.png"
-                  alt="School of Mechanical Sciences building at BSACIST"
-                  width={973}
-                  height={743}
-                  loading="lazy"
-                  imgClassName="w-full h-auto object-cover"
-                />
-              </div>
-              <div className="mt-3 flex items-center gap-2 text-xs text-slate-500 font-mono">
-                <Building2 className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                <span>{organization.department} • {organization.institution}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission, Vision, Values */}
-      <section className="bg-blueprint-light border-b border-slate-200 py-14 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            code="PURPOSE & PRINCIPLES"
-            title="Mission, Vision & Core Values"
-          />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-sm border border-slate-200 bg-white p-6 sm:p-8">
-              <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#0B192C] text-white">
-                <Target className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="mt-4 text-xl font-bold text-[#0B192C]">Our Mission</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                To cultivate practical mechanical engineering competence, collaborative design
-                thinking, and industrial safety awareness among BSACIST students through technical
-                programs, design challenges, and industry-aligned problem solving.
-              </p>
-            </div>
-
-            <div className="rounded-sm border border-slate-200 bg-white p-6 sm:p-8">
-              <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#C8102E] text-white">
-                <Eye className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="mt-4 text-xl font-bold text-[#0B192C]">Our Vision</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                To sustain an inclusive, active campus engineering society where students bridge
-                academic fundamentals with real-world manufacturing, sustainability, and mechanical
-                systems innovation.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {coreValues.map((val, idx) => (
-              <div key={val.title} className="rounded-sm border border-slate-200 bg-white p-5">
-                <span className="font-mono text-xs text-slate-400">0{idx + 1}</span>
-                <h4 className="mt-2 text-base font-bold text-[#0B192C]">{val.title}</h4>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{val.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section Activities */}
+      {/* Team photo + intro */}
       <section className="bg-white py-14 sm:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <figure>
+            {teamPhoto.driveId || teamPhoto.local ? (
+              <img
+                src={teamPhoto.local ?? `https://drive.google.com/thumbnail?id=${teamPhoto.driveId}&sz=w1600`}
+                alt={teamPhoto.alt}
+                referrerPolicy="no-referrer"
+                className="w-full rounded-sm bg-slate-100 object-cover"
+              />
+            ) : (
+              <OptimizedPicture
+                avifSrc="/assets/optimized/mech-building.avif"
+                webpSrc="/assets/optimized/mech-building.webp"
+                fallbackSrc="/assets/campus/DEPARTMENT OF MECHANICAL ENGINEERING.png"
+                alt="School of Mechanical Sciences building"
+                width={973}
+                height={743}
+                imgClassName="w-full rounded-sm border border-slate-200 object-cover"
+              />
+            )}
+            <figcaption className="mt-2 text-xs text-slate-500">
+              {teamPhoto.driveId || teamPhoto.local ? 'The ASME BSACIST team.' : 'School of Mechanical Sciences. The team photograph will appear here.'}
+            </figcaption>
+          </figure>
+          <div>
+            <h2 className="text-2xl font-bold text-[#0B192C] sm:text-3xl">What the section does</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              ASME, the American Society of Mechanical Engineers, sets standards and shares knowledge across the
+              profession. Our student section carries that into the department through technical talks, design and
+              robotics competitions, and industry-linked hackathons such as INDUSTRIX 2026.
+            </p>
+            <ul className="mt-6 space-y-4">
+              {values.map((v) => (
+                <li key={v.title} className="border-l-2 border-[#C8102E] pl-4">
+                  <p className="font-semibold text-[#0B192C]">{v.title}</p>
+                  <p className="mt-0.5 text-sm text-slate-600">{v.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership */}
+      <section id="team" className="scroll-mt-24 bg-slate-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            code="ACTIVITY FRAMEWORK"
-            title="What the Student Section Organizes"
-            description="Key activity categories designed to support student growth across technical and professional dimensions."
-            action={
-              <ButtonLink to="/events" variant="primary">
-                <Compass className="h-4 w-4" aria-hidden="true" />
-                Explore Events
-              </ButtonLink>
-            }
+            code="LEADERSHIP"
+            title="The 2026 leadership team"
+            description="Titles are the official ASME section roles. The department role each member holds is shown beneath."
           />
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {activityAreas.map((area) => (
-              <div key={area.id} className="rounded-sm border border-slate-200 bg-slate-50/70 p-5">
-                <span className="font-mono text-[11px] text-slate-500">{area.code}</span>
-                <h3 className="mt-1.5 text-base font-bold text-[#0B192C]">{area.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{area.description}</p>
-              </div>
+          {advisor ? (
+            <div className="mt-8 rounded-sm border border-slate-200 bg-white p-6">
+              <p className="text-sm font-semibold text-[#C8102E]">{advisor.asmeRole}</p>
+              <p className="mt-1 text-xl font-bold text-[#0B192C]">{advisor.name}</p>
+              <p className="text-sm text-slate-600">{advisor.deptRole}, {organization.department}</p>
+            </div>
+          ) : null}
+
+          <ol className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {officers.map((m) => (
+              <li key={m.id} className="rounded-sm border border-slate-200 bg-white p-5">
+                <p className="text-sm font-semibold text-[#C8102E]">{m.asmeRole}</p>
+                <p className="mt-1 text-lg font-bold leading-snug text-[#0B192C]">{m.name}</p>
+                <p className="mt-1 text-sm text-slate-600">Department role: {m.deptRole}</p>
+                {m.aoi ? <p className="mt-3 text-xs text-slate-500">Area of interest: {m.aoi}</p> : null}
+              </li>
             ))}
-          </div>
+          </ol>
+
+          <h3 className="mt-10 text-base font-semibold text-[#0B192C]">Additional student leadership</h3>
+          <p className="mt-1 text-sm text-slate-600">Recognised by the section with additional leadership responsibility.</p>
+          <ul className="mt-4 grid gap-5 md:grid-cols-3">
+            {extra.map((m) => (
+              <li key={m.id} className="rounded-sm border border-slate-200 bg-white p-5">
+                <p className="text-sm font-semibold text-[#125291]">{m.deptRole}</p>
+                <p className="mt-1 text-lg font-bold text-[#0B192C]">{m.name}</p>
+                {m.aoi ? <p className="mt-2 text-xs text-slate-500">Area of interest: {m.aoi}</p> : null}
+                {m.email ? (
+                  <a href={`mailto:${m.email}`} className="mt-2 block break-all text-xs font-medium text-[#125291] hover:underline">
+                    {m.email}
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-slate-600">
+            An executive body of student members from every batch supports these roles.
+          </p>
+        </div>
+      </section>
+
+      {/* Interests */}
+      <section className="bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            code="MEMBERS"
+            title="What our members are drawn to"
+            description="Members pick an ASME technical division as their area of interest. Robotics and design engineering lead."
+          />
+          <ul className="mt-8 space-y-3">
+            {interestMix.map((i) => (
+              <li key={i.label} className="grid grid-cols-[minmax(0,1fr)_2fr_2rem] items-center gap-3 text-sm">
+                <span className="text-slate-700">{i.label}</span>
+                <span className="h-2.5 rounded-sm bg-slate-100" aria-hidden="true">
+                  <span className="block h-full rounded-sm bg-[#125291]" style={{ width: `${(i.count / maxCount) * 100}%` }} />
+                </span>
+                <span className="text-right font-mono tabular-nums text-slate-600">{i.count}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
