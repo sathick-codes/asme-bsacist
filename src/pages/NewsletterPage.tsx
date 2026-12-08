@@ -2,12 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
-import { leaders, interestMix } from '../data/leadership';
-import { plannedEvents } from '../data/plannedEvents';
+import { leaders } from '../data/leadership';
+import { plannedEventNames } from '../data/plannedEvents';
 
 export const NewsletterPage: React.FC = () => {
   const chair = leaders.find((l) => l.asmeRole === 'Chair');
-  const top = interestMix.slice(0, 3);
 
   return (
     <>
@@ -72,24 +71,19 @@ export const NewsletterPage: React.FC = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#0B192C]">What our members care about</h2>
+            <h2 className="text-2xl font-bold text-[#0B192C]">Areas we work in</h2>
             <p className="mt-4">
-              Members pick an ASME technical division as their area of interest. The top three right now are{' '}
-              {top.map((t, i) => (
-                <span key={t.label}>
-                  {t.label} ({t.count}){i < top.length - 2 ? ', ' : i === top.length - 2 ? ' and ' : ''}
-                </span>
-              ))}
-              . That mix shapes the competitions we plan: robotics and design lead the list, so expect them in the
-              calendar.
+              Every member picks an ASME technical division as their area of interest, from Aerospace and Robotics to
+              Heat Transfer and Solar Energy. The full list of 32 divisions is on the{' '}
+              <Link to="/about" className="font-semibold text-[#125291] hover:underline">About</Link> page.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-[#0B192C]">Coming up</h2>
             <p className="mt-4">
-              Eight competitions are planned, dates to be announced: {plannedEvents.map((e) => e.name).join(', ')}.
-              A guest lecture and a team meeting are also being scheduled; watch the{' '}
+              Eight competitions will be planned later: {plannedEventNames.join(', ')}.
+              The next guest lecture and a team meeting are also being scheduled; watch the{' '}
               <Link to="/updates" className="font-semibold text-[#125291] hover:underline">Updates</Link> page.
             </p>
           </section>

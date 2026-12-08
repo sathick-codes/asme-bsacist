@@ -39,13 +39,13 @@ export const Header: React.FC = () => {
           <OptimizedPicture
             avifSrc="/assets/optimized/asme-nav-logo.avif"
             webpSrc="/assets/optimized/asme-nav-logo.webp"
-            fallbackSrc="/assets/branding/ASME-BSACIST 1x1.jpg"
+            fallbackSrc="/assets/branding/asme-logo.png"
             alt="ASME BSACIST Student Section"
             width={219}
             height={160}
             loading="eager"
             decoding="sync"
-            imgClassName="h-[58px] w-auto object-contain"
+            imgClassName="h-[56px] w-auto object-contain"
           />
         </Link>
 

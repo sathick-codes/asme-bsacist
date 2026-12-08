@@ -12,7 +12,7 @@ import { siteContent } from '../data/siteContent';
 const stats = [
   { icon: Users, value: '100+', label: 'participants registered and completed INDUSTRIX 2026' },
   { icon: FileText, value: '20', label: 'industry problem statements across two tracks' },
-  { icon: Trophy, value: '8', label: 'technical competitions planned next' },
+  { icon: Trophy, value: '8', label: 'technical competitions planned for later' },
 ];
 
 export const HomePage: React.FC = () => {
@@ -61,9 +61,9 @@ export const HomePage: React.FC = () => {
                 width={teamPhoto.width}
                 height={teamPhoto.height}
                 loading="eager"
-                imgClassName="mx-auto aspect-[11/12] max-h-[560px] w-full rounded-sm border border-white/20 object-cover shadow-xl"
+                imgClassName="h-auto w-full rounded-sm border border-white/20 shadow-xl"
               />
-              <figcaption className="mt-3 text-sm text-slate-300">The 2026 ASME BSACIST Student Section team.</figcaption>
+              <figcaption className="mt-3 text-sm text-slate-300">The INDUSTRIX 2026 organising team.</figcaption>
             </figure>
           </div>
         </div>
@@ -117,7 +117,7 @@ export const HomePage: React.FC = () => {
                 alt={photo.alt}
                 loading="lazy"
                 referrerPolicy="no-referrer"
-                className={`aspect-square w-full rounded-sm bg-slate-200 object-cover object-top ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
+                className={`aspect-square w-full rounded-sm bg-slate-200 object-cover ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
               />
             ))}
           </div>

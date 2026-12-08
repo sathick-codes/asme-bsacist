@@ -46,13 +46,15 @@ npm.cmd run optimize:assets
 - Crescent logo: bottom-left of the footer.
 - INDUSTRIX wordmark/emblem: used only for event content (Home, Events).
 
-## Gallery, archive and team photo
+## Gallery, events and team photo
 
-- `src/data/gallery.ts` holds the gallery as dated chapters. INDUSTRIX 2026 photos load from the shared Drive folders (`d('IMG_xxxx', 'driveId')`); archive photos (2017–2023) are local files in `public/assets/archive/`.
-- To re-sort a Drive photo, cut its line and paste it into another chapter. IMG_6033 is the inauguration photo (also shown on Events).
-- For production, download the Drive originals into `public/assets/gallery/` and use `l('/assets/gallery/x.jpg', alt)` style entries so the site no longer depends on Drive links.
-- `src/data/pastEvents.ts` holds the archive of earlier events shown on the Events page.
-- The team photo (sides cropped) is `public/assets/team/asme-bsacist-team.webp`; the full original is `asme-bsacist-team-full.jpg`.
+- Gallery flow: academic year, then event, then photos. `src/data/gallery.ts` lists each event with its `academicYear`; years with no photos never appear.
+- INDUSTRIX 2026 photos load from the shared Drive folders (`d('IMG_xxxx', 'driveId')`). IMG_6033 is the inauguration photo (first in the event, also shown on Events). Archive photos (2017-2023) are local files in `public/assets/archive/`.
+- To add a new event, add an object to `galleryEvents` (and an entry in `src/data/pastEvents.ts` for the Events page). To re-sort a Drive photo, move its line between events.
+- For production, download the Drive originals into `public/assets/gallery/` so the site no longer depends on Drive links.
+- Team photo: `public/assets/team/industrix26-organising-team.webp` (set in `teamPhoto`, `src/data/gallery.ts`).
+- Leadership and ASME technical divisions: `src/data/leadership.ts`.
+- Contact and mail links use web-mail compose links (`src/lib/mail.ts`): Gmail or Outlook in the visitor's browser, sent from their own signed-in account.
 - The source PDFs contain attendance sheets with student names and roll numbers. Keep them out of `public/`.
 
 ## Updating Content

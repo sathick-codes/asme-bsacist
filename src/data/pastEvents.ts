@@ -83,7 +83,7 @@ export const pastEvents: PastEvent[] = [
     mode: 'On campus',
     partner: 'EQuad Engineering Services Pvt. Ltd.',
     summary: 'A three-day workshop on industrial design, visualization and conceptualization, run in association with EQuad Engineering Services.',
-    galleryId: 'equad-industry40-2021',
+    galleryId: 'equad-2021',
   },
   {
     id: 'fusion360-2021',

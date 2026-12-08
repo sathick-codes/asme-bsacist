@@ -4,6 +4,7 @@ import { Mail, ExternalLink } from 'lucide-react';
 import { siteContent } from '../data/siteContent';
 import { OptimizedPicture } from './OptimizedPicture';
 import { navLinks } from '../data/navigation';
+import { gmailComposeUrl } from '../lib/mail';
 
 export const Footer: React.FC = () => {
   const { organization } = siteContent;
@@ -18,17 +19,17 @@ export const Footer: React.FC = () => {
               href="https://crescent.education/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block rounded-sm bg-white px-4 py-3"
+              className="inline-block rounded-sm"
               aria-label="B.S. Abdur Rahman Crescent Institute of Science and Technology"
             >
               <OptimizedPicture
-                avifSrc="/assets/optimized/crescent-logo.avif"
-                webpSrc="/assets/optimized/crescent-logo.webp"
-                fallbackSrc="/assets/branding/crescent-logo.png"
+                avifSrc="/assets/optimized/crescent-logo-white.avif"
+                webpSrc="/assets/optimized/crescent-logo-white.webp"
+                fallbackSrc="/assets/branding/crescent-logo-white.png"
                 alt="B.S. Abdur Rahman Crescent Institute of Science and Technology"
-                width={352}
-                height={96}
-                imgClassName="h-12 w-auto object-contain"
+                width={1200}
+                height={311}
+                imgClassName="h-14 w-auto object-contain"
               />
             </a>
             <div>
@@ -56,7 +57,9 @@ export const Footer: React.FC = () => {
             <h3 className="text-sm font-semibold text-white">Get in touch</h3>
             <div className="mt-4 flex flex-col items-start gap-2.5">
               <a
-                href={`mailto:${organization.official_email}`}
+                href={gmailComposeUrl({ to: organization.official_email })}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm hover:text-white transition-colors"
               >
                 <Mail className="h-4 w-4 text-[#C8102E]" aria-hidden="true" />
@@ -80,7 +83,7 @@ export const Footer: React.FC = () => {
               </a>
             </div>
             <p className="mt-5 text-xs leading-relaxed text-slate-400">
-              Member phone numbers, roll numbers and personal details are never published on this site. It uses no
+              Member phone numbers and other personal details are not published on this site. It uses no
               tracking cookies or analytics.
             </p>
           </div>

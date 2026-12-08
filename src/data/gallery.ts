@@ -1,20 +1,13 @@
 /**
- * Photo gallery, organised into dated chapters.
+ * Photo gallery: academic year > event > photos.
  *
- * INDUSTRIX 2026 photos are curated, selected, and sorted from the two shared Google Drive folders
- * (INDUSTRIX ASME EVENT PICTURES & Industrix 1.0), saved locally as WebP under public/assets/gallery/.
+ * INDUSTRIX 2026 photos load from the shared Google Drive folders (files are "anyone with the link").
  * Archive photos (2017–2023) are local files under public/assets/archive/, extracted from the department's
  * event reports. Attendance sheets, certificates with student names and private phone numbers were left out.
+ *
+ * TO MOVE A DRIVE PHOTO: cut its `d('IMG_xxxx', 'driveId')` line and paste it into another chapter's `photos`.
+ * FOR PRODUCTION: download the Drive originals into public/assets/gallery/ and use `l('/assets/gallery/x.jpg', alt)`.
  */
-export type GalleryType = 'hackathon' | 'lecture' | 'workshop' | 'webinar';
-
-export const galleryTypeLabel: Record<GalleryType, string> = {
-  hackathon: 'Hackathon',
-  lecture: 'Guest lectures',
-  workshop: 'Workshops',
-  webinar: 'Webinars & seminars',
-};
-
 export interface GalleryPhoto {
   id: string;
   alt: string;
@@ -25,24 +18,24 @@ export interface GalleryPhoto {
   fit?: 'cover' | 'contain';
 }
 
-export interface GalleryChapter {
+export interface GalleryEvent {
   id: string;
   title: string;
-  type: GalleryType;
-  date: string; // ISO, used for sorting
+  /** e.g. "2026-27"; drives the academic-year selector in the gallery */
+  academicYear: string;
+  date: string; // ISO, used for ordering inside a year
   displayDate: string;
   summary: string;
   photos: GalleryPhoto[];
 }
 
-const g = (file: string, driveId: string, caption: string): GalleryPhoto => ({
+const d = (file: string, driveId: string, caption?: string): GalleryPhoto => ({
   id: file,
   driveId,
   src: `/assets/gallery/${file}.webp`,
-  alt: `INDUSTRIX 2026: ${caption}`,
+  alt: `INDUSTRIX 2026 photograph ${file}`,
   caption,
 });
-
 const a = (slug: string, name: string, alt: string, caption?: string, fit: 'cover' | 'contain' = 'cover'): GalleryPhoto => ({
   id: `${slug}/${name}`,
   src: `/assets/archive/${slug}/${name}.webp`,
@@ -51,80 +44,45 @@ const a = (slug: string, name: string, alt: string, caption?: string, fit: 'cove
   fit,
 });
 
-export const galleryChapters: GalleryChapter[] = [
+export const galleryEvents: GalleryEvent[] = [
   {
-    id: 'industrix-inauguration',
-    title: 'INDUSTRIX 2026: Inauguration',
-    type: 'hackathon',
+    id: 'industrix-2026',
+    title: 'INDUSTRIX 2026',
+    academicYear: '2026-27',
     date: '2026-11-12',
     displayDate: '12 November 2026',
-    summary: 'Dais seating, welcome address, inaugural remarks, vote of thanks, and guest felicitation at the MS Block Seminar Hall.',
+    summary: 'The national-level hackathon at the MS Block Seminar Hall: inauguration, throughout the event, team presentations, valedictory and group photographs.',
     photos: [
-      g('IMG_5273', '1u8kk5lXx7ZKL_1zcyC-C8-Lnimp1_qIn', 'Dignitaries, faculty, and student leadership on the opening dais'),
-      g('IMG_5298', '17U_VhW_nn3p0YBxAriBgJ6T0E-WmFLzH', 'Welcome address delivered at the INDUSTRIX 2026 inauguration'),
-      g('IMG_5277', '1hEr3dYcjLfjmWyRkpeQUCx8yJmE6AjlW', 'Inaugural session remarks from the podium'),
-      g('IMG_6002', '1K0UEIL0_GKsQRJXWdwSR4y3as7y6M2QT', 'Guest address during the opening ceremony'),
-      g('IMG_6033', '1oS2WwYMRYGzbRq9pX0tdaqtR2ewuT8u6', 'Vote of thanks at the opening session'),
-      g('IMG_6030', '1JrTNjXQAkKl3jVkyLN_AUBWTzwW51cZR', 'Felicitation of the industry guest on stage'),
-    ],
-  },
-  {
-    id: 'industrix-event',
-    title: 'INDUSTRIX 2026: Throughout the event',
-    type: 'hackathon',
-    date: '2026-11-12',
-    displayDate: '12 November 2026',
-    summary: 'Participating teams collaborating inside the MS Block Seminar Hall on 12 November 2026.',
-    photos: [
-      g('IMG_6010', '18DM3fDxgWzc09qAJXUjIqxPPEkj5aO4-', 'Faculty, evaluators, and teams assembled inside the MS Block Seminar Hall'),
-      g('IMG_6012', '1gA9pt5DTZ6rsGCAdiHCuTWY3mqh8GBx-', 'Participants seated across the Seminar Hall during hackathon proceedings'),
-      g('IMG_5276', '142vzO24ARiU_IdqdlGJGl-Wpm9sQ8D6q', 'Student participants taking notes and preparing submissions'),
-    ],
-  },
-  {
-    id: 'industrix-presentations',
-    title: 'INDUSTRIX 2026: Team presentations',
-    type: 'hackathon',
-    date: '2026-11-12',
-    displayDate: '12 November 2026',
-    summary: 'Teams presenting their engineering solutions and safety posters during evaluation.',
-    photos: [
-      g('IMG_5326', '1-cFwy_2jRqLj_fTsHy_-IzhD3mkdc7bl', 'Team presenting their proposed solution on stage'),
-      g('IMG_5364', '1NwXhn-aOoB0Wg31nAu6Lk96YiBRBedOf', 'Industrial Safety-based Hackathon (ISBH) poster session in MS Block'),
-    ],
-  },
-  {
-    id: 'industrix-valedictory',
-    title: 'INDUSTRIX 2026: Valedictory',
-    type: 'hackathon',
-    date: '2026-11-12',
-    displayDate: '12 November 2026',
-    summary: 'Certificate distribution and closing recognition on stage.',
-    photos: [
-      g('IMG_6047', '12WSK3i2lNcvH6ORSSOp5reY5F-vMvAWK', 'Participating team receiving certificates during the valedictory session'),
-      g('IMG_6048', '1Nn5htZCjMhKt1LjZWcUUPwrjDDrmteDB', 'Certificate distribution on stage with department leadership'),
-      g('IMG_6053', '13mo2zUG6VZjFIZ5BvwksXXGzR4MhU1oS', 'Student team honoured on stage at the close of INDUSTRIX 2026'),
-      g('IMG_6058', '1-yqDl0Q4yEf8Mp5R98bF5RSsxuxPjbhO', 'Participant receiving a certificate of achievement on stage'),
-    ],
-  },
-  {
-    id: 'industrix-groups',
-    title: 'INDUSTRIX 2026: Group photos',
-    type: 'hackathon',
-    date: '2026-11-12',
-    displayDate: '12 November 2026',
-    summary: 'Organisers, faculty leadership, and participants gathered together.',
-    photos: [
-      g('IMG_6085', '10iFPR1KKu1KNbRXoLDWqmL9f6DnJNAOq', 'Faculty Coordinator, HoD, Dean, and ASME BSACIST student officers'),
-      g('IMG_6084', '1e_jrbGgxq7S5Ia4yoXgXfrZKRUfnJNer', 'ASME BSACIST organising team with faculty and department leadership'),
-      g('IMG_6063', '13C3m9IraqDuA9IlZixk5XwOnOAEjRRgl', 'Participants, faculty, and organisers gathered on stage'),
-      g('IMG_6092', '1VFpJWeQQy_NKBn3PN08TATLkoVT796Pp', 'Student organising team with Faculty Coordinator Dr. M. Thirumurugan'),
+      // Inauguration
+      d('IMG_6033', '1oS2WwYMRYGzbRq9pX0tdaqtR2ewuT8u6', 'Inauguration session'),
+      d('IMG_5273', '1u8kk5lXx7ZKL_1zcyC-C8-Lnimp1_qIn', 'Inauguration session'),
+      d('IMG_5298', '17U_VhW_nn3p0YBxAriBgJ6T0E-WmFLzH', 'Inauguration session'),
+      d('IMG_5277', '1hEr3dYcjLfjmWyRkpeQUCx8yJmE6AjlW', 'Inauguration session'),
+      d('IMG_6002', '1K0UEIL0_GKsQRJXWdwSR4y3as7y6M2QT', 'Inauguration session'),
+      d('IMG_6030', '1JrTNjXQAkKl3jVkyLN_AUBWTzwW51cZR', 'Inauguration session'),
+      // Throughout the event
+      d('IMG_6010', '18DM3fDxgWzc09qAJXUjIqxPPEkj5aO4-', 'Throughout the event'),
+      d('IMG_6012', '1gA9pt5DTZ6rsGCAdiHCuTWY3mqh8GBx-', 'Throughout the event'),
+      d('IMG_5276', '142vzO24ARiU_IdqdlGJGl-Wpm9sQ8D6q', 'Throughout the event'),
+      // Team presentations
+      d('IMG_5326', '1-cFwy_2jRqLj_fTsHy_-IzhD3mkdc7bl', 'Team presentation'),
+      d('IMG_5364', '1NwXhn-aOoB0Wg31nAu6Lk96YiBRBedOf', 'Team presentation'),
+      // Valedictory
+      d('IMG_6047', '12WSK3i2lNcvH6ORSSOp5reY5F-vMvAWK', 'Valedictory session'),
+      d('IMG_6048', '1Nn5htZCjMhKt1LjZWcUUPwrjDDrmteDB', 'Valedictory session'),
+      d('IMG_6053', '13mo2zUG6VZjFIZ5BvwksXXGzR4MhU1oS', 'Valedictory session'),
+      d('IMG_6058', '1-yqDl0Q4yEf8Mp5R98bF5RSsxuxPjbhO', 'Valedictory session'),
+      // Group photos
+      d('IMG_6085', '10iFPR1KKu1KNbRXoLDWqmL9f6DnJNAOq', 'Group photo'),
+      d('IMG_6084', '1e_jrbGgxq7S5Ia4yoXgXfrZKRUfnJNer', 'Group photo'),
+      d('IMG_6063', '13C3m9IraqDuA9IlZixk5XwOnOAEjRRgl', 'Group photo'),
+      d('IMG_6092', '1VFpJWeQQy_NKBn3PN08TATLkoVT796Pp', 'Group photo'),
     ],
   },
   {
     id: 'drone-ansys-2023',
     title: 'Drone Simulation and Analysis in ANSYS',
-    type: 'workshop',
+    academicYear: '2022-23',
     date: '2023-04-03',
     displayDate: '3 April 2023',
     summary: 'Workshop with ARK Infosolutions and CIIC on simulating drone components in ANSYS.',
@@ -140,7 +98,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'thermoelectric-2022',
     title: 'Nano-Structured Thermoelectric Materials for Energy Harvesting',
-    type: 'lecture',
+    academicYear: '2022-23',
     date: '2022-11-18',
     displayDate: '18 November 2022',
     summary: 'Guest lecture by Dr. S. Kumaran of NIT Tiruchirappalli in the MS Seminar Hall.',
@@ -156,7 +114,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'fusion360-2021',
     title: 'Design Now Workshop using Autodesk Fusion 360',
-    type: 'workshop',
+    academicYear: '2021-22',
     date: '2021-10-27',
     displayDate: '27 October and 4 December 2021',
     summary: 'Online workshop with ICT Academy.',
@@ -165,7 +123,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'equad-2021',
     title: 'Industry 4.0: Industrial Design, Visualization & Conceptualization',
-    type: 'workshop',
+    academicYear: '2021-22',
     date: '2021-10-27',
     displayDate: '27–29 October 2021',
     summary: 'Three-day workshop with EQuad Engineering Services.',
@@ -179,7 +137,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'isro-webinar-2021',
     title: 'Role of Mechanical Engineers in ISRO',
-    type: 'webinar',
+    academicYear: '2021-22',
     date: '2021-06-02',
     displayDate: '2021–22 academic year',
     summary: 'Online webinar by a scientist from the U.R. Rao Satellite Centre.',
@@ -188,7 +146,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'six-sigma-2020',
     title: 'Six Sigma White Belt',
-    type: 'webinar',
+    academicYear: '2019-20',
     date: '2020-05-23',
     displayDate: '23 May 2020',
     summary: 'Online webinar with Vision Excellence.',
@@ -200,7 +158,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'lean-sigma-2020',
     title: 'Lean Sigma for Career Excellence',
-    type: 'webinar',
+    academicYear: '2019-20',
     date: '2020-03-02',
     displayDate: '2 March 2020',
     summary: 'One-day national seminar for UG and PG students.',
@@ -214,7 +172,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'ml-2020',
     title: 'Basics of Machine Learning and Deep Learning',
-    type: 'lecture',
+    academicYear: '2019-20',
     date: '2020-02-11',
     displayDate: '11 February 2020',
     summary: 'Guest lecture by Dr. M. Anandkumar of NIT Surathkal.',
@@ -226,7 +184,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'equad-2020',
     title: 'Industrial Design and Conceptualization',
-    type: 'workshop',
+    academicYear: '2019-20',
     date: '2020-02-04',
     displayDate: '4–5 February 2020',
     summary: 'Two-day workshop with EQuad Engineering Services, about 50 students.',
@@ -238,7 +196,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'ti-alloys-2019',
     title: 'New Super-elastic Ti-Nb-Ta-Zr Alloys for Bio-medical Applications',
-    type: 'lecture',
+    academicYear: '2019-20',
     date: '2019-09-06',
     displayDate: '6 September 2019',
     summary: 'Invited guest lecture by Prof. Mohamed Gebreel of E-JUST, Egypt.',
@@ -252,7 +210,7 @@ export const galleryChapters: GalleryChapter[] = [
   {
     id: 'engine-2018',
     title: 'Engine Dismantling and Assembly',
-    type: 'workshop',
+    academicYear: '2017-18',
     date: '2017-09-01',
     displayDate: '2017–18 academic year',
     summary: 'One-day hands-on workshop on overhauling an engine.',
@@ -272,25 +230,20 @@ export function photoDriveUrl(photo: GalleryPhoto): string | null {
   return photo.driveId ? `https://drive.google.com/file/d/${photo.driveId}/view` : null;
 }
 
-/** Selected photos across INDUSTRIX 2026 chapters for the Home page preview. */
-export const industrixPreviewPhotos: GalleryPhoto[] = [
-  galleryChapters.find((c) => c.id === 'industrix-event')!.photos[0],
-  galleryChapters.find((c) => c.id === 'industrix-event')!.photos[2],
-  galleryChapters.find((c) => c.id === 'industrix-presentations')!.photos[0],
-  galleryChapters.find((c) => c.id === 'industrix-valedictory')!.photos[0],
-  galleryChapters.find((c) => c.id === 'industrix-groups')!.photos[0],
-  galleryChapters.find((c) => c.id === 'industrix-groups')!.photos[1],
-];
+/** Photos from INDUSTRIX 2026 for previews on other pages (inauguration photo excluded). */
+const industrixPhotos = galleryEvents.find((e) => e.id === 'industrix-2026')?.photos ?? [];
+export const industrixPreviewPhotos: GalleryPhoto[] = ['IMG_6010', 'IMG_5273', 'IMG_5326', 'IMG_6048', 'IMG_6085', 'IMG_6012']
+  .map((id) => industrixPhotos.find((p) => p.id === id))
+  .filter((p): p is GalleryPhoto => Boolean(p));
 
-/** The inauguration photo shown on the Events page. */
-export const inaugurationPhoto: GalleryPhoto =
-  galleryChapters.find((c) => c.id === 'industrix-inauguration')!.photos[0];
+/** The inauguration photo (IMG_6033) shown on the Events page. */
+export const inaugurationPhoto: GalleryPhoto = galleryEvents.find((e) => e.id === 'industrix-2026')!.photos[0];
 
-/** Cropped team photograph used on Home and About. */
+/** Team photograph used on Home and About. */
 export const teamPhoto = {
-  src: '/assets/team/asme-bsacist-team.webp',
-  fallback: '/assets/team/asme-bsacist-team.jpg',
-  width: 1100,
-  height: 1200,
-  alt: 'The ASME BSACIST Student Section team posing together in the seminar hall',
+  src: '/assets/team/industrix26-organising-team.webp',
+  fallback: '/assets/team/industrix26-organising-team.jpg',
+  width: 1800,
+  height: 1343,
+  alt: 'The INDUSTRIX 2026 organising team of the ASME BSACIST Student Section, seated and standing on the stage',
 };

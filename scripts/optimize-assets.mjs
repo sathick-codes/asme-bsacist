@@ -23,6 +23,11 @@ const targets = [
     maxWidth: 480,
   },
   {
+    src: 'public/assets/branding/crescent-logo-white.png',
+    name: 'crescent-logo-white',
+    maxWidth: 1200,
+  },
+  {
     src: 'public/assets/branding/Untitled design (2).png',
     name: 'asme-crescent-lockup',
     maxWidth: 960,
@@ -63,33 +68,33 @@ async function run() {
     console.log(`Optimized ${item.name} (${meta.width}x${meta.height})`);
   }
 
-  // ASME BSACIST square logo: trim white margins -> nav logo + favicons
-  const squareLogo = path.join(root, 'public/assets/branding/ASME-BSACIST 1x1.jpg');
-  if (fs.existsSync(squareLogo)) {
-    const trimmed = await sharp(squareLogo).trim({ background: '#ffffff', threshold: 30 }).toBuffer();
-    const tmeta = await sharp(trimmed).metadata();
-    const navBase = sharp(trimmed).resize({ height: 160, withoutEnlargement: true });
-    await navBase.clone().webp({ quality: 90 }).toFile(path.join(outDir, 'asme-nav-logo.webp'));
-    await navBase.clone().avif({ quality: 70 }).toFile(path.join(outDir, 'asme-nav-logo.avif'));
-    const nm = await navBase.clone().toBuffer().then((b) => sharp(b).metadata());
-    console.log(`Nav logo ${nm.width}x${nm.height} (trimmed from ${tmeta.width}x${tmeta.height})`);
+  // ASME BSACIST logo (transparent PNG): trimmed nav logo
+  const navSrc = path.join(root, 'public/assets/branding/asme-logo.png');
+  if (fs.existsSync(navSrc)) {
+    const trimmed = await sharp(navSrc).trim({ threshold: 1 }).toBuffer();
+    const navBase = sharp(trimmed).resize({ height: 200, withoutEnlargement: true });
+    await navBase.clone().webp({ quality: 92 }).toFile(path.join(outDir, 'asme-nav-logo.webp'));
+    await navBase.clone().avif({ quality: 75 }).toFile(path.join(outDir, 'asme-nav-logo.avif'));
+    const nm = await sharp(await navBase.clone().toBuffer()).metadata();
+    console.log(`Nav logo ${nm.width}x${nm.height}`);
+  }
 
+  // Favicons from the supplied square favicon
+  const favSrc = path.join(root, 'public/assets/branding/asme-favicon.png');
+  if (fs.existsSync(favSrc)) {
     const sizes = [
       { size: 32, dest: 'public/favicon-32x32.png' },
       { size: 192, dest: 'public/favicon-192x192.png' },
       { size: 180, dest: 'public/apple-touch-icon.png' },
     ];
     for (const { size, dest } of sizes) {
-      const inner = Math.round(size * 0.86);
-      const logo = await sharp(trimmed)
-        .resize(inner, inner, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })
-        .toBuffer();
-      await sharp({ create: { width: size, height: size, channels: 4, background: '#ffffff' } })
-        .composite([{ input: logo, gravity: 'centre' }])
+      await sharp(favSrc)
+        .resize(size, size, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+        .flatten({ background: '#ffffff' })
         .png()
         .toFile(path.join(root, dest));
     }
-    console.log('Generated favicons from the trimmed ASME BSACIST logo');
+    console.log('Generated favicons from asme-favicon.png');
   }
 }
 

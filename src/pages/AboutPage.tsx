@@ -1,11 +1,13 @@
 import React from 'react';
+import { Mail } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { SectionHeader } from '../components/SectionHeader';
 import { OptimizedPicture } from '../components/OptimizedPicture';
-import { leaders, interestMix } from '../data/leadership';
+import { leaders, technicalDivisions, type Leader } from '../data/leadership';
 import { teamPhoto } from '../data/gallery';
 import { siteContent } from '../data/siteContent';
+import { gmailComposeUrl } from '../lib/mail';
 
 const values = [
   { title: 'Learn by building', text: 'Competitions, prototypes and design challenges come before slides and theory alone.' },
@@ -13,18 +15,30 @@ const values = [
   { title: 'Open to every student', text: 'The section welcomes mechanical students from every year and every technical interest.' },
 ];
 
+const MailLink: React.FC<{ leader: Leader }> = ({ leader }) => (
+  <a
+    href={gmailComposeUrl({ to: leader.email, subject: '[ASME BSACIST] ' })}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-3 flex items-start gap-1.5 break-all text-xs font-medium text-[#125291] hover:underline"
+    title={`Write to ${leader.name} in Gmail`}
+  >
+    <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+    {leader.email}
+  </a>
+);
+
 export const AboutPage: React.FC = () => {
   const { organization } = siteContent;
   const advisor = leaders.find((l) => l.group === 'advisor');
   const officers = leaders.filter((l) => l.group === 'officer');
   const extra = leaders.filter((l) => l.group === 'leadership');
-  const maxCount = Math.max(...interestMix.map((i) => i.count));
 
   return (
     <>
       <PageMeta
         title="About"
-        description="About the ASME BSACIST Student Section: our mission, our 2026 leadership team and the technical interests of our members."
+        description="About the ASME BSACIST Student Section: our mission, our 2026 leadership team and the ASME technical divisions."
       />
       <PageBanner
         code="ABOUT"
@@ -43,9 +57,9 @@ export const AboutPage: React.FC = () => {
               alt={teamPhoto.alt}
               width={teamPhoto.width}
               height={teamPhoto.height}
-              imgClassName="mx-auto aspect-[11/12] max-h-[620px] w-full rounded-sm object-cover"
+              imgClassName="h-auto w-full rounded-sm"
             />
-            <figcaption className="mt-2 text-xs text-slate-500">The 2026 ASME BSACIST Student Section team.</figcaption>
+            <figcaption className="mt-2 text-xs text-slate-500">The INDUSTRIX 2026 organising team.</figcaption>
           </figure>
           <div>
             <h2 className="text-2xl font-bold text-[#0B192C] sm:text-3xl">What the section does</h2>
@@ -72,14 +86,15 @@ export const AboutPage: React.FC = () => {
           <SectionHeader
             code="LEADERSHIP"
             title="The 2026 leadership team"
-            description="Titles are the official ASME section roles. The department role each member holds is shown beneath."
+            description="Official ASME section roles, with each leader's mail ID. Selecting a mail ID opens a pre-filled message in Gmail."
           />
 
           {advisor ? (
             <div className="mt-8 rounded-sm border border-slate-200 bg-white p-6">
               <p className="text-sm font-semibold text-[#C8102E]">{advisor.asmeRole}</p>
               <p className="mt-1 text-xl font-bold text-[#0B192C]">{advisor.name}</p>
-              <p className="text-sm text-slate-600">{advisor.deptRole}, {organization.department}</p>
+              <p className="text-sm text-slate-600">{organization.department}</p>
+              <MailLink leader={advisor} />
             </div>
           ) : null}
 
@@ -88,8 +103,8 @@ export const AboutPage: React.FC = () => {
               <li key={m.id} className="rounded-sm border border-slate-200 bg-white p-5">
                 <p className="text-sm font-semibold text-[#C8102E]">{m.asmeRole}</p>
                 <p className="mt-1 text-lg font-bold leading-snug text-[#0B192C]">{m.name}</p>
-                <p className="mt-1 text-sm text-slate-600">Department role: {m.deptRole}</p>
-                {m.aoi ? <p className="mt-3 text-xs text-slate-500">Area of interest: {m.aoi}</p> : null}
+                {m.aoi ? <p className="mt-2 text-xs text-slate-500">Area of interest: {m.aoi}</p> : null}
+                <MailLink leader={m} />
               </li>
             ))}
           </ol>
@@ -99,14 +114,9 @@ export const AboutPage: React.FC = () => {
           <ul className="mt-4 grid gap-5 md:grid-cols-3">
             {extra.map((m) => (
               <li key={m.id} className="rounded-sm border border-slate-200 bg-white p-5">
-                <p className="text-sm font-semibold text-[#125291]">{m.deptRole}</p>
-                <p className="mt-1 text-lg font-bold text-[#0B192C]">{m.name}</p>
+                <p className="text-lg font-bold text-[#0B192C]">{m.name}</p>
                 {m.aoi ? <p className="mt-2 text-xs text-slate-500">Area of interest: {m.aoi}</p> : null}
-                {m.email ? (
-                  <a href={`mailto:${m.email}`} className="mt-2 block break-all text-xs font-medium text-[#125291] hover:underline">
-                    {m.email}
-                  </a>
-                ) : null}
+                <MailLink leader={m} />
               </li>
             ))}
           </ul>
@@ -116,22 +126,15 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Interests */}
+      {/* Technical divisions */}
       <section className="bg-white py-14 sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            code="MEMBERS"
-            title="What our members are drawn to"
-            description="Members pick an ASME technical division as their area of interest. Robotics and design engineering lead."
-          />
-          <ul className="mt-8 space-y-3">
-            {interestMix.map((i) => (
-              <li key={i.label} className="grid grid-cols-[minmax(0,1fr)_2fr_2rem] items-center gap-3 text-sm">
-                <span className="text-slate-700">{i.label}</span>
-                <span className="h-2.5 rounded-sm bg-slate-100" aria-hidden="true">
-                  <span className="block h-full rounded-sm bg-[#125291]" style={{ width: `${(i.count / maxCount) * 100}%` }} />
-                </span>
-                <span className="text-right font-mono tabular-nums text-slate-600">{i.count}</span>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader code="DIVISIONS" title="ASME technical divisions" />
+          <ul className="mt-8 grid gap-x-8 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
+            {technicalDivisions.map((d) => (
+              <li key={d.code} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-slate-200 py-2.5 text-sm">
+                <span className="font-mono tabular-nums text-slate-500">{d.code}</span>
+                <span className="text-[#0B192C]">{d.name}</span>
               </li>
             ))}
           </ul>
