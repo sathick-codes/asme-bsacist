@@ -37,27 +37,15 @@ export const AboutPage: React.FC = () => {
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <figure>
-            {teamPhoto.driveId || teamPhoto.local ? (
-              <img
-                src={teamPhoto.local ?? `https://drive.google.com/thumbnail?id=${teamPhoto.driveId}&sz=w1600`}
-                alt={teamPhoto.alt}
-                referrerPolicy="no-referrer"
-                className="w-full rounded-sm bg-slate-100 object-cover"
-              />
-            ) : (
-              <OptimizedPicture
-                avifSrc="/assets/optimized/mech-building.avif"
-                webpSrc="/assets/optimized/mech-building.webp"
-                fallbackSrc="/assets/campus/DEPARTMENT OF MECHANICAL ENGINEERING.png"
-                alt="School of Mechanical Sciences building"
-                width={973}
-                height={743}
-                imgClassName="w-full rounded-sm border border-slate-200 object-cover"
-              />
-            )}
-            <figcaption className="mt-2 text-xs text-slate-500">
-              {teamPhoto.driveId || teamPhoto.local ? 'The ASME BSACIST team.' : 'School of Mechanical Sciences. The team photograph will appear here.'}
-            </figcaption>
+            <OptimizedPicture
+              webpSrc={teamPhoto.src}
+              fallbackSrc={teamPhoto.fallback}
+              alt={teamPhoto.alt}
+              width={teamPhoto.width}
+              height={teamPhoto.height}
+              imgClassName="mx-auto aspect-[11/12] max-h-[620px] w-full rounded-sm object-cover"
+            />
+            <figcaption className="mt-2 text-xs text-slate-500">The 2026 ASME BSACIST Student Section team.</figcaption>
           </figure>
           <div>
             <h2 className="text-2xl font-bold text-[#0B192C] sm:text-3xl">What the section does</h2>

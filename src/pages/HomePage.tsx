@@ -6,7 +6,7 @@ import { ButtonLink } from '../components/ButtonLink';
 import { OptimizedPicture } from '../components/OptimizedPicture';
 import { SectionHeader } from '../components/SectionHeader';
 import { updates } from '../data/updates';
-import { galleryPhotos, photoSrc } from '../data/gallery';
+import { industrixPreviewPhotos, photoSrc, teamPhoto } from '../data/gallery';
 import { siteContent } from '../data/siteContent';
 
 const stats = [
@@ -17,10 +17,7 @@ const stats = [
 
 export const HomePage: React.FC = () => {
   const { organization } = siteContent;
-  const previewIds = ['IMG_6085', 'IMG_5298', 'IMG_6010', 'IMG_5326', 'IMG_6047', 'IMG_6084'];
-  const preview = previewIds
-    .map((id) => galleryPhotos.find((p) => p.file === id))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const preview = industrixPreviewPhotos;
   const latest = updates.slice(0, 3);
 
   return (
@@ -56,18 +53,18 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-sm bg-white p-6 shadow-xl sm:p-8">
+            <figure>
               <OptimizedPicture
-                avifSrc="/assets/optimized/industrix-emblem.avif"
-                webpSrc="/assets/optimized/industrix-emblem.webp"
-                fallbackSrc="/assets/events/industrix/industrix logo png.png"
-                alt="INDUSTRIX, the industry collaborated national-level hackathon"
-                width={900}
-                height={900}
+                webpSrc={teamPhoto.src}
+                fallbackSrc={teamPhoto.fallback}
+                alt={teamPhoto.alt}
+                width={teamPhoto.width}
+                height={teamPhoto.height}
                 loading="eager"
-                imgClassName="mx-auto h-auto w-full max-w-[360px]"
+                imgClassName="mx-auto aspect-[11/12] max-h-[560px] w-full rounded-sm border border-white/20 object-cover shadow-xl"
               />
-            </div>
+              <figcaption className="mt-3 text-sm text-slate-300">The 2026 ASME BSACIST Student Section team.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -115,10 +112,11 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-3 gap-2">
             {preview.map((photo, i) => (
               <img
-                key={photo.file}
+                key={photo.id}
                 src={photoSrc(photo, 500)}
-                alt={photo.caption}
+                alt={photo.alt}
                 loading="lazy"
+                referrerPolicy="no-referrer"
                 className={`aspect-square w-full rounded-sm bg-slate-200 object-cover object-top ${i === 0 ? 'col-span-2 row-span-2' : ''}`}
               />
             ))}

@@ -46,9 +46,14 @@ npm.cmd run optimize:assets
 - Crescent logo: bottom-left of the footer.
 - INDUSTRIX wordmark/emblem: used only for event content (Home, Events).
 
-## Gallery and team photo
+## Gallery, archive and team photo
 
-Edit `src/data/gallery.ts`: change a photo's `section` to sort it, set `teamPhoto.driveId` for the About page group photo, and add `local: '/assets/gallery/<file>.jpg'` once originals are downloaded into `public/assets/gallery/`.
+- `src/data/gallery.ts` holds the gallery as dated chapters. INDUSTRIX 2026 photos load from the shared Drive folders (`d('IMG_xxxx', 'driveId')`); archive photos (2017–2023) are local files in `public/assets/archive/`.
+- To re-sort a Drive photo, cut its line and paste it into another chapter. IMG_6033 is the inauguration photo (also shown on Events).
+- For production, download the Drive originals into `public/assets/gallery/` and use `l('/assets/gallery/x.jpg', alt)` style entries so the site no longer depends on Drive links.
+- `src/data/pastEvents.ts` holds the archive of earlier events shown on the Events page.
+- The team photo (sides cropped) is `public/assets/team/asme-bsacist-team.webp`; the full original is `asme-bsacist-team-full.jpg`.
+- The source PDFs contain attendance sheets with student names and roll numbers. Keep them out of `public/`.
 
 ## Updating Content
 

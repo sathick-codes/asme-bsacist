@@ -9,6 +9,14 @@ export interface AchievementRecord {
 /** Only verified section achievements. Student award entries get added here once results are confirmed. */
 export const achievementsList: AchievementRecord[] = [
   {
+    id: 'archive-2017-2023',
+    year: '2017–2023',
+    title: 'Ran a steady programme of lectures, workshops and webinars',
+    description:
+      'The section and its faculty coordinator have organised guest lectures from NIT Trichy, NIT Surathkal and E-JUST, workshops with EQuad, ICT Academy and ARK Infosolutions, and webinars with ISRO and BITS Pilani speakers.',
+    stat: { value: '12', label: 'documented events' },
+  },
+  {
     id: 'industrix-2026',
     year: 'Nov 2026',
     title: 'Organised INDUSTRIX 2026, a national-level hackathon',
